@@ -35,7 +35,7 @@ Client
 RentalSystem
 PropertyFactory
 
-Clasa `Property` reprezinta clasa de baza pentru toate tipurile de proprietati. Din aceasta clasa deriva clasele `Apartment`, `Casa` si `Villa`.
+Clasa `Property` reprezinta clasa de baza pentru toate tipurile de proprietati. Din aceasta clasa deriva clasele `Apartament`, `Casa` si `Villa`.
 
 Clasa `RentalSystem` gestioneaza lista proprietatilor folosind un vector de pointeri.
 
@@ -63,7 +63,7 @@ Aceasta abordare permite reutilizarea codului si organizarea mai buna a aplicati
 ## 2. Polimorfism (Polymorphism)
 
 Polimorfismul a fost realizat prin functii virtuale.
-Fiecare clasa derivata implementeaza propria versiune a functiei `display()`.
+Fiecare clasa derivata implementeaza propria versiune a functiei `afisare  ()`.
 Astfel, programul poate afisa diferite tipuri de proprietati folosind pointeri catre clasa de baza.
 
 ---
@@ -96,17 +96,16 @@ Acest lucru permite gestionarea dinamica a obiectelor si parcurgerea usoara a li
 In cadrul proiectului am implementat design pattern-ul Factory.
 
 Acest pattern este folosit pentru crearea obiectelor fara a specifica direct tipul exact al obiectului in codul principal.
-
 Pentru acest lucru am creat clasa `PropertyFactory`.
-
 Aceasta clasa contine functia:
+Acest pattern nu a fost prezentat in detaliu la curs, motiv pentru care a fost ales pentru proiect.
 
 ```cpp
 createProperty()
 ```
 
 Functia creeaza obiecte de tip:
-Apartment
+Apartament
 Casa
 Villa
 
@@ -117,6 +116,15 @@ separarea logicii de creare a obiectelor
 extinderea mai usoara a proiectului
 reducerea repetarii codului
 Acest pattern nu a fost prezentat in detaliu la curs, motiv pentru care a fost ales pentru proiect.
+
+---
+
+## Singleton Pattern
+
+In proiect am folosit si Singleton Pattern prin clasa Config.
+Acest pattern permite existenta unui singur obiect in program.
+Clasa Config foloseste functia getInstance() pentru a returna aceeasi instanta pe durata executiei programului.
+Am ales acest pattern pentru a intelege mai bine design pattern-urile in C++.
 
 ---
 
@@ -131,13 +139,12 @@ La pornirea programului apare un meniu:
 ```
 
 Utilizatorul poate adauga o proprietate noua alegand tipul acesteia.
-
 Datele introduse sunt:
 oras
 pret
 suprafata
 Programul creeaza obiectul folosind `PropertyFactory` si il adauga in sistem.
-Optiunea de afisare parcurge vectorul de proprietati si afiseaza fiecare obiect folosind functia virtuala `display()`.
+Optiunea de afisare parcurge vectorul de proprietati si afiseaza fiecare obiect folosind functia virtuala `afisare()`.
 
 ---
 
@@ -158,19 +165,30 @@ De asemenea, am imbunatatit structura proiectului pentru a fi mai usor de extins
 # Probleme intampinate
 
 In timpul realizarii proiectului am avut unele dificultati legate de organizarea fisierelor si de includerea headerelor.
-
 Pe sistemul Linux au aparut erori legate de diferentele dintre litere mari si mici in numele fisierelor.
-
 De asemenea, am avut probleme la gestionarea pointerilor si la organizarea claselor in fisiere separate.
-
 Aceste probleme m-au ajutat sa inteleg mai bine modul de functionare al proiectelor C++.
+
+---
+
+# Template utilizat
+
+In proiect am folosit o clasa template numita Box<T>.
+Aceasta clasa poate lucra cu mai multe tipuri de date.
+Am folosit:
+Box<int>
+Box<double>
+De asemenea, am folosit si o functie template numita maximum<T>().
+Functia poate compara valori de tipuri diferite.
+Exemple:
+maximum<int>()
+maximum<double>()
 
 ---
 
 # Ce am invatat
 
 Prin realizarea acestui proiect am invatat:
-
 cum se organizeaza un proiect mai mare in C++
 cum functioneaza mostenirea si polimorfismul
 utilizarea functiilor virtuale
@@ -178,7 +196,6 @@ lucrul cu pointeri
 utilizarea STL vector
 implementarea unui design pattern
 organizarea codului in fisiere `.h` si `.cpp`
-
 Consider ca acest proiect m-a ajutat sa inteleg mai bine conceptele Programarii Orientate pe Obiect.
 
 ---
@@ -186,7 +203,6 @@ Consider ca acest proiect m-a ajutat sa inteleg mai bine conceptele Programarii 
 # Posibile imbunatatiri
 
 In viitor, proiectul ar putea fi extins prin:
-
 salvarea datelor in fisiere
 adaugarea unui sistem de clienti complet
 cautarea proprietatilor dupa oras sau pret

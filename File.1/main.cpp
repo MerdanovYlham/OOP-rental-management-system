@@ -39,7 +39,7 @@ int main()
             double pret;
             double suprafata;
 
-            cout << "1.Apartament 2.Casa 3.Vila" << endl;
+            cout << "1.Apartment 2.Casa 3.Villa" << endl;
             cin >> type;
 
             cout << "Oras: ";

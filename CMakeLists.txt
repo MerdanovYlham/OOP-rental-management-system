@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(app
     main.cpp
-    Apartment.cpp
+    Apartament.cpp
     Casa.cpp
     Villa.cpp
     Property.cpp
